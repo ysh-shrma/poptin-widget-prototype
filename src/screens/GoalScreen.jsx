@@ -1,5 +1,6 @@
 import { useApp } from '../App.jsx'
 import { GOALS } from '../data.js'
+import Logo from '../components/Logo.jsx'
 
 export default function GoalScreen() {
   const { pickGoal, skipToWizard } = useApp()
@@ -7,7 +8,7 @@ export default function GoalScreen() {
   return (
     <div className="goal-screen">
       <header className="goal-header">
-        <div className="logo">pop<em>tin</em></div>
+        <Logo />
         <button className="skip-link" onClick={skipToWizard}>Skip → Advanced Mode</button>
       </header>
 

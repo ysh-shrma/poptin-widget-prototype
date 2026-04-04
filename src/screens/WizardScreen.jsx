@@ -5,6 +5,7 @@ import Step2Type from '../steps/Step2Type.jsx'
 import Step3Design from '../steps/Step3Design.jsx'
 import Step4Triggers from '../steps/Step4Triggers.jsx'
 import PreviewPanel from '../components/PreviewPanel.jsx'
+import Logo from '../components/Logo.jsx'
 
 function ProgressBar({ step }) {
   return (
@@ -40,7 +41,7 @@ export default function WizardScreen() {
     <div className="wizard">
       <header className="wizard-header">
         <div className="wizard-header-top">
-          <div className="logo">pop<em>tin</em></div>
+          <Logo />
           <button className="btn-save">Save Widget <span className="btn-save-sep">▾</span></button>
         </div>
         <ProgressBar step={step} />

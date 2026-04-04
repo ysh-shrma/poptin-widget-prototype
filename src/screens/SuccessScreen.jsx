@@ -1,5 +1,6 @@
 import { useApp } from '../App.jsx'
 import { ICONS } from '../data.js'
+import Logo from '../components/Logo.jsx'
 
 export default function SuccessScreen() {
   const { state, goToGoal } = useApp()
@@ -10,7 +11,7 @@ export default function SuccessScreen() {
   return (
     <div className="success-screen">
       <header className="success-header">
-        <div className="logo">pop<em>tin</em></div>
+        <Logo />
       </header>
 
       <main className="success-body">

@@ -27,23 +27,24 @@ button { cursor: pointer; }
 
 /* ── Outer bg + centered shell ── */
 .outer-bg {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
   padding: 32px 16px;
   background: #E5E7EB;
+  overflow: hidden;
 }
 
 .app-shell {
   width: 100%;
   max-width: 1080px;
+  /* Fill available vertical space within the padded outer container */
+  height: calc(100vh - 64px);
   background: var(--surface);
   border-radius: var(--r16);
   box-shadow: var(--shl);
   overflow: hidden;
-  /* min-height so short steps don't look empty */
-  min-height: 600px;
   display: flex;
   flex-direction: column;
 }
@@ -53,7 +54,7 @@ button { cursor: pointer; }
 .logo em { color: var(--text); font-style: normal; }
 
 /* ── GOAL SCREEN ── */
-.goal-screen { display: flex; flex-direction: column; flex: 1; }
+.goal-screen { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 .goal-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 28px; height: 54px;
@@ -69,6 +70,7 @@ button { cursor: pointer; }
   flex: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   padding: 48px 28px;
+  overflow-y: auto;
 }
 .goal-h1 { font-size: 24px; font-weight: 800; text-align: center; letter-spacing: -.3px; margin-bottom: 8px; }
 .goal-sub { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 36px; }
@@ -94,9 +96,15 @@ button { cursor: pointer; }
 .goal-hint { margin-top: 20px; font-size: 12px; color: var(--light); text-align: center; }
 
 /* ── WIZARD ── */
-.wizard { display: flex; flex-direction: column; flex: 1; }
+.wizard {
+  display: flex;
+  flex-direction: column;
+  /* Fill the shell exactly — header + body + footer = full height */
+  height: 100%;
+  overflow: hidden;
+}
 
-.wizard-header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.wizard-header { background: #fff; border-bottom: 1px solid var(--border); flex-shrink: 0; }
 .wizard-header-top { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 54px; }
 
 .btn-save {
@@ -131,15 +139,16 @@ button { cursor: pointer; }
 .p-sublabel { font-size: 10px; color: var(--light); }
 .p-info { margin-left: auto; padding-left: 16px; font-size: 11px; color: var(--muted); white-space: nowrap; }
 
-/* Wizard body */
-.wizard-body { display: flex; flex: 1; overflow: hidden; }
+/* Wizard body — fills all space between header and footer */
+.wizard-body { display: flex; flex: 1; overflow: hidden; min-height: 0; }
 .wizard-form { flex: 1; overflow-y: auto; padding: 28px 32px 28px; }
 
 /* Panel */
 .panel {
   width: 340px; border-left: 1px solid var(--border); background: var(--bg);
   display: flex; flex-direction: column;
-  position: sticky; top: 0;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 .panel-header {
   padding: 10px 14px; border-bottom: 1px solid var(--border);
@@ -164,11 +173,13 @@ button { cursor: pointer; }
 .sum-key { color: var(--muted); min-width: 72px; flex-shrink: 0; }
 .sum-val { color: var(--text); font-weight: 600; }
 
-/* Wizard footer */
+/* Wizard footer — always pinned to the bottom of the shell */
 .wizard-footer {
   background: #fff; border-top: 1px solid var(--border);
   padding: 12px 28px; display: flex; align-items: center; justify-content: space-between;
   flex-shrink: 0;
+  /* Ensure it never gets squeezed out */
+  min-height: 60px;
 }
 .btn-back {
   background: none; border: 1px solid var(--border); padding: 8px 18px;
@@ -470,12 +481,12 @@ button { cursor: pointer; }
 .btn-ql:hover { background: #EA6C08; }
 
 /* ── SUCCESS SCREEN ── */
-.success-screen { display: flex; flex-direction: column; flex: 1; }
+.success-screen { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 .success-header {
   display: flex; align-items: center; padding: 0 28px; height: 54px;
   border-bottom: 1px solid var(--border);
 }
-.success-body { flex: 1; padding: 40px 28px; max-width: 760px; margin: 0 auto; width: 100%; }
+.success-body { flex: 1; padding: 40px 40px; width: 100%; overflow-y: auto; }
 .success-hero { text-align: center; margin-bottom: 32px; }
 .success-check {
   width: 52px; height: 52px; background: var(--ok50); border-radius: 50%;
@@ -485,7 +496,7 @@ button { cursor: pointer; }
 .success-title { font-size: 24px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 5px; }
 .success-subtitle { font-size: 14px; color: var(--muted); }
 
-.suc-prev-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r16); overflow: hidden; margin-bottom: 20px; }
+.suc-prev-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r16); overflow: hidden; margin-bottom: 20px; width: 100%; }
 .suc-browser-chrome { background: #F1F5F9; padding: 8px 12px; display: flex; align-items: center; gap: 7px; border-bottom: 1px solid var(--border); }
 .suc-url { flex: 1; background: #fff; border-radius: 3px; padding: 2px 8px; font-size: 10px; color: var(--muted); border: 1px solid var(--border); }
 .suc-prev-body { height: 180px; position: relative; background: var(--bg); overflow: hidden; padding: 16px; display: flex; flex-direction: column; gap: 7px; }
@@ -503,7 +514,7 @@ button { cursor: pointer; }
 .cfg-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
 .cfg-label { color: var(--muted); }
 
-.suc-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.suc-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; width: 100%; }
 .sac {
   border: 1px solid var(--border); border-radius: var(--r10); padding: 16px;
   transition: all .15s; background: #fff; text-align: center; cursor: default;
@@ -513,7 +524,7 @@ button { cursor: pointer; }
 .sac-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
 .sac-desc { font-size: 11px; color: var(--muted); }
 
-.ab-nudge { border: 1.5px solid var(--p100); background: var(--p50); border-radius: var(--r10); padding: 16px 18px; margin-bottom: 14px; }
+.ab-nudge { border: 1.5px solid var(--p100); background: var(--p50); border-radius: var(--r10); padding: 16px 18px; margin-bottom: 14px; width: 100%; }
 .ab-title { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
 .ab-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
 .ab-actions { display: flex; gap: 10px; align-items: center; }
